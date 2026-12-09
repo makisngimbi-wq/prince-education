@@ -1,75 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102c59">
+<meta name="description" content="PRINCE ÉDUCATION : apprendre, progresser et réussir.">
 <title>PRINCE ÉDUCATION</title>
 <style>
+:root{--navy:#102c59;--blue:#1c5bb0;--pale:#edf3fc;--ink:#172b4d;--muted:#687891;--green:#16845b}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172b4d}
-header{background:#102c59;color:white;padding:22px 18px}
-.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
-header p{margin:8px 0 0;color:#d6e4ff;font-size:13px}
-nav{display:flex;gap:9px;overflow-x:auto;background:white;padding:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
-nav button{border:0;background:#edf2fb;color:#17345f;padding:11px 15px;border-radius:9px;white-space:nowrap;font-weight:bold}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:var(--ink)}
+header{background:linear-gradient(120deg,#102c59,#1c5bb0);color:#fff;padding:20px 17px}
+.logo{font-size:22px;font-weight:800;letter-spacing:.4px}
+header p{margin:7px 0 0;color:#d6e4ff;font-size:13px}
+.topline{max-width:960px;margin:auto}
+nav{display:flex;gap:8px;overflow-x:auto;background:#fff;padding:10px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+nav button{border:0;background:#edf2fb;color:#17345f;padding:11px 14px;border-radius:9px;white-space:nowrap;font-weight:bold}
 nav button.active{background:#174c9c;color:white}
-main{max-width:900px;margin:auto;padding:18px}
-.hero{background:linear-gradient(135deg,#12356b,#2673c9);color:white;padding:27px 20px;border-radius:18px;margin:12px 0 22px}
-.hero h1{font-size:27px;margin:0 0 12px}
-.hero p{line-height:1.6}
-.tag{display:inline-block;background:#ffffff24;padding:7px 11px;border-radius:20px;font-size:12px}
-h2{font-size:21px;margin:25px 0 14px}
+main{max-width:960px;margin:auto;padding:16px}
+.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(135deg,#12356b,#2673c9);color:#fff;padding:25px 20px;border-radius:18px;margin:10px 0 22px}
+.hero h1{font-size:27px;margin:10px 0}.hero p{line-height:1.6}
+.tag{display:inline-block;background:#e6f2ff;color:#17549c;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.card{background:white;padding:17px;border-radius:14px;box-shadow:0 3px 12px #142d5510}
-.card .emoji{font-size:30px}
-.card h3{font-size:16px;margin:10px 0 6px}
-.card p{font-size:13px;color:#687891;line-height:1.5}
-.action{border:0;background:#1c5bb0;color:white;padding:11px 15px;border-radius:9px;font-weight:bold;cursor:pointer}
+.card{background:#fff;padding:16px;border-radius:14px;box-shadow:0 3px 12px #142d5510}
+.card h3{font-size:16px;margin:8px 0}.card p{font-size:13px;color:var(--muted);line-height:1.5}
+.emoji{font-size:29px}
+button,.action{cursor:pointer}
+.action{border:0;background:var(--blue);color:white;padding:11px 15px;border-radius:9px;font-weight:bold}
 .secondary{background:#e9f0fc;color:#174c9c}
-.page{display:none}
-.page.active{display:block}
-select{padding:10px;border-radius:9px;border:1px solid #d4deed;background:white}
-.question{background:white;border-radius:15px;padding:20px;margin-top:15px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d4deed;border-radius:9px;background:#fff;margin:6px 0 13px;font:inherit}
+label{font-size:13px;font-weight:bold}
+h2{font-size:21px;margin:22px 0 13px}
+.question{background:#fff;border-radius:15px;padding:18px;margin-top:14px}
 .answer{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;border:1px solid #d6e0ef;background:#f8faff;border-radius:9px;color:#17345f}
-.answer:active{background:#dceaff}
-#result{font-weight:bold;margin-top:15px}
+.answer:disabled{opacity:.8;cursor:default}
+#result{font-weight:bold;margin-top:14px;min-height:22px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.notice{background:#fff7df;border-left:4px solid #d89b16;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}
 footer{text-align:center;padding:25px;color:#718096;font-size:12px}
-input{padding:12px;border:1px solid #d4deed;border-radius:9px;width:100%;margin:8px 0 14px}
+hr{border:0;border-top:1px solid #e6ebf3;margin:18px 0}
+@media(min-width:650px){main{padding:22px}.hero{padding:34px}.hero h1{font-size:32px}}
 </style>
 </head>
 <body>
-
-<header>
+<header><div class="topline">
   <div class="logo">🎓 PRINCE ÉDUCATION</div>
   <p id="slogan">APPRENDRE • PROGRESSER • RÉUSSIR</p>
-</header>
-
-<nav>
-  <button class="active" onclick="showPage('home',this)" data-fr="Accueil" data-en="Home" data-ln="Ndako">Accueil</button>
-  <button onclick="showPage('courses',this)" data-fr="Cours" data-en="Courses" data-ln="Mateya">Cours</button>
-  <button onclick="showPage('quiz',this)" data-fr="Quiz" data-en="Quiz" data-ln="Mituna">Quiz</button>
-  <button onclick="showPage('about',this)" data-fr="À propos" data-en="About" data-ln="Mpo na biso">À propos</button>
+</div></header>
+<nav aria-label="Navigation principale">
+  <button class="active" data-page="home" onclick="showPage('home',this)">Accueil</button>
+  <button data-page="courses" onclick="showPage('courses',this)">Cours</button>
+  <button data-page="quiz" onclick="showPage('quiz',this)">Quiz</button>
+  <button data-page="profile" onclick="showPage('profile',this)">Mon profil</button>
+  <button data-page="about" onclick="showPage('about',this)">À propos</button>
 </nav>
-
 <main>
-<div style="text-align:right">
-  <select id="language" onchange="changeLanguage()">
-    <option value="fr">🇫🇷 Français</option>
-    <option value="en">🇬🇧 English</option>
-    <option value="ln">🇨🇩 Lingala</option>
-  </select>
+<div style="max-width:220px;margin-left:auto">
+<label for="language">Langue / Language / Lokota</label>
+<select id="language" onchange="changeLanguage()">
+<option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="ln">🇨🇩 Lingala</option>
+</select>
 </div>
 
 <section id="home" class="page active">
   <div class="hero">
-    <span class="tag">🌍 Éducation pour tous</span>
+    <span class="tag" style="background:#ffffff24;color:white">🌍 Éducation pour tous</span>
     <h1 id="welcome">Bienvenue sur PRINCE ÉDUCATION !</h1>
     <p id="intro">Apprends à ton rythme, développe tes connaissances et construis ton avenir grâce à notre plateforme éducative.</p>
-    <button class="action" onclick="showPage('courses',document.querySelectorAll('nav button')[1])" id="start">Commencer à apprendre</button>
+    <button class="action" onclick="showPage('courses')">Commencer à apprendre →</button>
   </div>
-  <h2 id="domains">📚 Nos domaines d'apprentissage</h2>
+  <h2>📚 Nos domaines d'apprentissage</h2>
   <div class="grid">
     <div class="card"><div class="emoji">📖</div><h3>Français et langues</h3><p>Lecture, écriture et communication.</p></div>
     <div class="card"><div class="emoji">➗</div><h3>Mathématiques</h3><p>Calcul, logique et résolution.</p></div>
@@ -78,118 +81,143 @@ input{padding:12px;border:1px solid #d4deed;border-radius:9px;width:100%;margin:
     <div class="card"><div class="emoji">🌍</div><h3>Culture générale</h3><p>Connaissances du monde.</p></div>
     <div class="card"><div class="emoji">🚀</div><h3>Entrepreneuriat</h3><p>Apprendre et créer des projets.</p></div>
   </div>
+  <h2>⭐ Ton espace d'apprentissage</h2>
+  <div class="card"><p id="homeProgress">Tu as répondu à <strong id="homeAnswered">0</strong> question(s) dans cette session.</p><button class="action secondary" onclick="showPage('quiz')">Faire un quiz</button></div>
 </section>
 
 <section id="courses" class="page">
-  <h2 id="courseTitle">📚 Catalogue des cours</h2>
-  <p id="courseIntro">Choisis un domaine pour commencer ton apprentissage.</p>
-  <div class="grid">
-    <div class="card"><div class="emoji">📖</div><h3>Français</h3><p>Grammaire, orthographe et lecture.</p><span class="tag" style="background:#e6f2ff;color:#17549c">Gratuit</span></div>
-    <div class="card"><div class="emoji">➗</div><h3>Mathématiques</h3><p>Calcul et exercices pratiques.</p><span class="tag" style="background:#e6f2ff;color:#17549c">Gratuit</span></div>
-    <div class="card"><div class="emoji">💻</div><h3>Informatique</h3><p>Initiation à l'informatique.</p><span class="tag" style="background:#fff1d6;color:#9a6200">Premium à venir</span></div>
-    <div class="card"><div class="emoji">🤖</div><h3>Intelligence artificielle</h3><p>Découverte des outils IA.</p><span class="tag" style="background:#fff1d6;color:#9a6200">Premium à venir</span></div>
-    <div class="card"><div class="emoji">🌍</div><h3>Histoire et géographie</h3><p>Découvrir notre monde.</p><span class="tag" style="background:#e6f2ff;color:#17549c">Gratuit</span></div>
-    <div class="card"><div class="emoji">📈</div><h3>Marketing digital</h3><p>Communication et entrepreneuriat.</p><span class="tag" style="background:#fff1d6;color:#9a6200">Premium à venir</span></div>
+  <h2>📚 Catalogue des cours</h2>
+  <p class="muted">Choisis un cours pour lire sa première leçon. De nouveaux cours pourront être ajoutés progressivement.</p>
+  <div class="grid" id="courseList">
+    <article class="card"><div class="emoji">📖</div><h3>Français : les bases</h3><p>Grammaire, phrase et vocabulaire.</p><span class="tag">Gratuit</span><p><button class="action" onclick="openLesson('french')">Ouvrir le cours</button></p></article>
+    <article class="card"><div class="emoji">➗</div><h3>Mathématiques : calcul</h3><p>Opérations et calcul mental.</p><span class="tag">Gratuit</span><p><button class="action" onclick="openLesson('math')">Ouvrir le cours</button></p></article>
+    <article class="card"><div class="emoji">🌍</div><h3>Culture générale</h3><p>Géographie et connaissances.</p><span class="tag">Gratuit</span><p><button class="action" onclick="openLesson('culture')">Ouvrir le cours</button></p></article>
+    <article class="card"><div class="emoji">💻</div><h3>Informatique</h3><p>Découverte de l'ordinateur et du numérique.</p><span class="tag" style="background:#fff1d6;color:#9a6200">Programme à développer</span></article>
+    <article class="card"><div class="emoji">🤖</div><h3>Intelligence artificielle</h3><p>Découverte des outils IA.</p><span class="tag" style="background:#fff1d6;color:#9a6200">Programme à développer</span></article>
+    <article class="card"><div class="emoji">📈</div><h3>Marketing digital</h3><p>Communication et entrepreneuriat.</p><span class="tag" style="background:#fff1d6;color:#9a6200">Programme à développer</span></article>
+  </div>
+  <div id="lessonPanel" class="card" hidden style="margin-top:16px">
+    <button class="action secondary" onclick="closeLesson()">← Retour au catalogue</button>
+    <h2 id="lessonTitle"></h2><div id="lessonBody"></div>
+    <p class="muted">Leçon de démonstration intégrée à cette version.</p>
   </div>
 </section>
 
 <section id="quiz" class="page">
-  <h2 id="quizTitle">🧠 Quiz de culture générale</h2>
-  <p id="quizIntro">Teste tes connaissances ! Choisis une réponse.</p>
+  <h2>🧠 Quiz de connaissances</h2>
+  <p class="muted">Choisis une réponse. La correction et ton score s'affichent automatiquement.</p>
   <div class="question">
-    <p id="questionText"><b>1. Quelle est la capitale de la République démocratique du Congo ?</b></p>
-    <div id="answers">
-      <button class="answer" onclick="checkAnswer(0)">A. Kinshasa</button>
-      <button class="answer" onclick="checkAnswer(1)">B. Lubumbashi</button>
-      <button class="answer" onclick="checkAnswer(2)">C. Kisangani</button>
-    </div>
-    <p id="result"></p>
-    <button class="action secondary" onclick="nextQuestion()" id="next">Question suivante →</button>
-    <p id="score">Score : 0</p>
+    <div class="row"><span class="tag" id="quizCounter">Question 1 / 8</span><span class="tag" id="quizPoints">Score : 0</span></div>
+    <p id="questionText" style="font-weight:bold;font-size:17px"></p>
+    <div id="answers"></div>
+    <p id="result" aria-live="polite"></p>
+    <button class="action" id="nextQuestion" onclick="nextQuestion()" disabled>Question suivante →</button>
+    <button class="action secondary" onclick="restartQuiz()">Recommencer</button>
   </div>
+</section>
+
+<section id="profile" class="page">
+  <h2>👤 Mon profil d'apprenant</h2>
+  <div class="card">
+    <p class="muted">Ajoute ton nom sur cet appareil pour personnaliser ton espace.</p>
+    <form id="profileForm">
+      <label for="learnerName">Nom complet</label><input id="learnerName" placeholder="Ex. Prince Ngimbi" maxlength="70">
+      <label for="learnerLevel">Niveau d'étude</label>
+      <select id="learnerLevel"><option value="">Choisir un niveau</option><option>Primaire</option><option>Secondaire</option><option>Université</option><option>Adulte / Professionnel</option></select>
+      <button class="action" type="submit">Enregistrer sur cet appareil</button>
+    </form>
+    <p id="profileMessage" class="muted" aria-live="polite">Aucun profil enregistré.</p>
+  </div>
+  <div class="notice" style="margin-top:14px">Important : ce profil est enregistré uniquement dans le navigateur de ce téléphone. Ce n'est pas encore un compte en ligne avec mot de passe ni une synchronisation entre appareils.</div>
+  <h2>📊 Mon activité</h2>
+  <div class="card"><p>Questions répondues : <strong id="profileAnswered">0</strong></p><p>Bonnes réponses : <strong id="profileCorrect">0</strong></p></div>
 </section>
 
 <section id="about" class="page">
-  <h2 id="aboutTitle">À propos de notre plateforme</h2>
-  <div class="card">
-    <div class="emoji">🎓</div>
-    <h3>PRINCE ÉDUCATION</h3>
-    <p id="aboutText">Une plateforme éducative destinée aux enfants, élèves, étudiants, adultes et professionnels. Notre mission est de rendre le savoir accessible à tous.</p>
-    <p>🌍 Français • English • Lingala</p>
-    <p>📚 Apprentissage • Quiz • Formations</p>
-  </div>
+  <h2>À propos de notre plateforme</h2>
+  <div class="card"><div class="emoji">🎓</div><h3>PRINCE ÉDUCATION</h3>
+  <p>Une plateforme éducative destinée aux enfants, élèves, étudiants, adultes et professionnels. Notre mission est de rendre le savoir accessible à tous.</p>
+  <p>🌍 Français • English • Lingala</p><p>📚 Apprentissage • Quiz • Formations</p>
+  <hr><p class="muted">Cette version est une première base web. Les comptes sécurisés, l'administration en ligne, les cours vidéo, les paiements et la synchronisation nécessitent une prochaine étape technique avec une base de données et un serveur.</p></div>
 </section>
 </main>
-
 <footer>© 2026 PRINCE ÉDUCATION — Apprendre pour réussir.</footer>
 
 <script>
+"use strict";
+const questions=[
+ {q:"Quelle est la capitale de la République démocratique du Congo ?",a:["Kinshasa","Lubumbashi","Kisangani"],c:0,why:"Kinshasa est la capitale de la République démocratique du Congo."},
+ {q:"Combien font 5 × 6 ?",a:["25","30","35"],c:1,why:"5 multiplié par 6 donne 30."},
+ {q:"Quelle planète est surnommée la planète rouge ?",a:["Vénus","Mars","Jupiter"],c:1,why:"Mars paraît rougeâtre à cause des minéraux riches en fer à sa surface."},
+ {q:"Combien de côtés possède un triangle ?",a:["3","4","5"],c:0,why:"Un triangle possède trois côtés."},
+ {q:"Quelle langue est principalement parlée au Brésil ?",a:["Espagnol","Portugais","Français"],c:1,why:"La langue officielle du Brésil est le portugais."},
+ {q:"Quel organe pompe le sang dans le corps humain ?",a:["Le cœur","Le foie","Le poumon"],c:0,why:"Le cœur propulse le sang dans le système circulatoire."},
+ {q:"Combien font 100 ÷ 4 ?",a:["20","25","40"],c:1,why:"100 divisé par 4 donne 25."},
+ {q:"Quel est le plus grand océan du monde ?",a:["Atlantique","Indien","Pacifique"],c:2,why:"L'océan Pacifique est le plus vaste."}
+];
+let current=0,score=0,answered=false,totalAnswered=0,totalCorrect=0;
 function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(button)button.classList.add('active');
- window.scrollTo(0,0);
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);if(page)page.classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
-const translations={
-fr:{slogan:"APPRENDRE • PROGRESSER • RÉUSSIR",welcome:"Bienvenue sur PRINCE ÉDUCATION !",intro:"Apprends à ton rythme, développe tes connaissances et construis ton avenir grâce à notre plateforme éducative.",start:"Commencer à apprendre",domains:"📚 Nos domaines d'apprentissage",courseTitle:"📚 Catalogue des cours",courseIntro:"Choisis un domaine pour commencer ton apprentissage.",quizTitle:"🧠 Quiz de culture générale",quizIntro:"Teste tes connaissances ! Choisis une réponse.",aboutTitle:"À propos de notre plateforme",aboutText:"Une plateforme éducative destinée aux enfants, élèves, étudiants, adultes et professionnels. Notre mission est de rendre le savoir accessible à tous.",home:"Accueil",courses:"Cours",quiz:"Quiz",about:"À propos",next:"Question suivante →",correct:"Bonne réponse ! 🎉",wrong:"Mauvaise réponse. La bonne réponse est Kinshasa.",question:"1. Quelle est la capitale de la République démocratique du Congo ?",score:"Score"},
-en:{slogan:"LEARN • PROGRESS • SUCCEED",welcome:"Welcome to PRINCE EDUCATION!",intro:"Learn at your own pace, develop your knowledge and build your future with our educational platform.",start:"Start learning",domains:"📚 Our learning areas",courseTitle:"📚 Course catalogue",courseIntro:"Choose a subject to start learning.",quizTitle:"🧠 General knowledge quiz",quizIntro:"Test your knowledge! Choose an answer.",aboutTitle:"About our platform",aboutText:"An educational platform for children, pupils, students, adults and professionals. Our mission is to make knowledge accessible to everyone.",home:"Home",courses:"Courses",quiz:"Quiz",about:"About",next:"Next question →",correct:"Correct answer! 🎉",wrong:"Wrong answer. The correct answer is Kinshasa.",question:"1. What is the capital of the Democratic Republic of the Congo?",score:"Score"},
-ln:{slogan:"YEKOLA • KOLA • LONGA",welcome:"Boyei malamu na PRINCE ÉDUCATION !",intro:"Yekola na ndenge na yo, bakisa boyebi na yo mpe bongisa avenire na yo.",start:"Bandá koyekola",domains:"📚 Makambo ya koyekola",courseTitle:"📚 Mateya",courseIntro:"Pona likambo moko mpo na kobanda koyekola.",quizTitle:"🧠 Mituna ya boyebi",quizIntro:"Meka boyebi na yo! Pona eyano.",aboutTitle:"Mpo na plateforme na biso",aboutText:"Plateforme oyo esalisaka bana, bayekoli mpe mikóló báyekola. Mokano na biso ezali ete boyebi ekóma mpo na bato nyonso.",home:"Ndako",courses:"Mateya",quiz:"Mituna",about:"Mpo na biso",next:"Motuna mosusu →",correct:"Eyano ya solo! 🎉",wrong:"Eyano ezali ya solo te. Eyano ya solo ezali Kinshasa.",question:"1. Engumba nini ezali capitale ya République démocratique du Congo?",score:"Points"}
-};
-
-function changeLanguage(){
- const t=translations[document.getElementById('language').value];
- document.getElementById('slogan').textContent=t.slogan;
- ['welcome','intro','start','domains','courseTitle','courseIntro','quizTitle','quizIntro','aboutTitle','aboutText'].forEach(id=>document.getElementById(id).textContent=t[id]);
- document.querySelectorAll('nav button').forEach((b,i)=>b.textContent=t[['home','courses','quiz','about'][i]]);
- document.getElementById('next').textContent=t.next;
- document.getElementById('questionText').textContent=t.question;
- document.getElementById('score').textContent=t.score+' : '+points;
+function renderQuestion(){
+ const item=questions[current];answered=false;
+ document.getElementById("quizCounter").textContent=`Question ${current+1} / ${questions.length}`;
+ document.getElementById("quizPoints").textContent=`Score : ${score}`;
+ document.getElementById("questionText").textContent=item.q;
+ document.getElementById("result").textContent="";
+ const area=document.getElementById("answers");area.replaceChildren();
+ item.a.forEach((answer,index)=>{
+  const b=document.createElement("button");b.className="answer";
+  b.textContent=String.fromCharCode(65+index)+". "+answer;
+  b.addEventListener("click",()=>checkAnswer(index));area.appendChild(b);
+ });
+ document.getElementById("nextQuestion").disabled=true;
+ document.getElementById("nextQuestion").textContent=current===questions.length-1?"Voir le résultat":"Question suivante →";
 }
-
-let points=0;
-let answered=false;
 function checkAnswer(choice){
- if(answered)return;
- answered=true;
- const t=translations[document.getElementById('language').value];
- if(choice===0){points++;document.getElementById('result').textContent=t.correct;}
- else{document.getElementById('result').textContent=t.wrong;}
- document.getElementById('score').textContent=t.score+' : '+points;
+ if(answered)return;answered=true;totalAnswered++;
+ const item=questions[current],buttons=document.querySelectorAll("#answers button");
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.c)b.style.borderColor="#16845b";});
+ const result=document.getElementById("result");
+ if(choice===item.c){score++;totalCorrect++;result.textContent="Bonne réponse ! 🎉 "+item.why;}
+ else{result.textContent="Pas tout à fait. "+item.why;}
+ document.getElementById("quizPoints").textContent=`Score : ${score}`;
+ document.getElementById("nextQuestion").disabled=false;updateStats();
 }
 function nextQuestion(){
- answered=false;
- document.getElementById('result').textContent='';
- document.querySelectorAll('#answers button').forEach(b=>b.disabled=false);
- document.getElementById('questionText').textContent="2. Combien font 5 × 6 ?";
- document.getElementById('answers').innerHTML='<button class="answer" onclick="checkMath(0)">A. 25</button><button class="answer" onclick="checkMath(1)">B. 30</button><button class="answer" onclick="checkMath(2)">C. 35</button>';
- document.getElementById('next').onclick=thirdQuestion;
+ if(!answered)return;
+ if(current<questions.length-1){current++;renderQuestion();}
+ else{document.getElementById("questionText").textContent="Quiz terminé !";document.getElementById("answers").replaceChildren();document.getElementById("result").textContent=`Ton résultat : ${score} bonne(s) réponse(s) sur ${questions.length}.`;document.getElementById("nextQuestion").disabled=true;}
 }
-function checkMath(choice){
- if(answered)return;
- answered=true;
- const t=translations[document.getElementById('language').value];
- if(choice===1){points++;document.getElementById('result').textContent=t.correct;}
- else{document.getElementById('result').textContent= document.getElementById('language').value==='en'?"Wrong answer. The correct answer is 30.":document.getElementById('language').value==='ln'?"Eyano ya solo ezali 30.":"Mauvaise réponse. La bonne réponse est 30.";}
- document.getElementById('score').textContent=t.score+' : '+points;
+function restartQuiz(){current=0;score=0;renderQuestion();updateStats();}
+function updateStats(){
+ document.getElementById("profileAnswered").textContent=totalAnswered;
+ document.getElementById("profileCorrect").textContent=totalCorrect;
+ document.getElementById("homeAnswered").textContent=totalAnswered;
 }
-function thirdQuestion(){
- answered=false;
- document.getElementById('result').textContent='';
- document.getElementById('questionText').textContent="3. Quelle planète est surnommée la planète rouge ?";
- document.getElementById('answers').innerHTML='<button class="answer" onclick="checkThird(0)">A. Vénus</button><button class="answer" onclick="checkThird(1)">B. Mars</button><button class="answer" onclick="checkThird(2)">C. Jupiter</button>';
- document.getElementById('next').onclick=()=>{document.getElementById('result').textContent="Bravo ! Tu as terminé ce petit quiz.";};
-}
-function checkThird(choice){
- if(answered)return;
- answered=true;
- const t=translations[document.getElementById('language').value];
- if(choice===1){points++;document.getElementById('result').textContent=t.correct;}
- else{document.getElementById('result').textContent="La bonne réponse est Mars.";}
- document.getElementById('score').textContent=t.score+' : '+points;
-}
+const lessons={
+ french:{title:"Français — construire une phrase",body:"<p>Une phrase est un ensemble de mots organisé qui exprime une idée complète.</p><p><strong>Exemple :</strong> L'élève lit un livre.</p><p>Dans cet exemple : « L'élève » est le sujet, « lit » est le verbe et « un livre » est le complément.</p><p><strong>À retenir :</strong> une phrase commence généralement par une majuscule et se termine par un signe de ponctuation.</p>"},
+ math:{title:"Mathématiques — les multiplications",body:"<p>Multiplier, c'est additionner plusieurs fois le même nombre.</p><p><strong>Exemple :</strong> 4 × 3 = 4 + 4 + 4 = 12.</p><p>La multiplication aide à calculer rapidement des quantités égales.</p>"},
+ culture:{title:"Culture générale — les continents",body:"<p>On distingue généralement sept continents : Afrique, Antarctique, Asie, Europe, Amérique du Nord, Amérique du Sud et Océanie.</p><p>La République démocratique du Congo se trouve en Afrique centrale.</p>"}
+};
+function openLesson(key){const l=lessons[key];document.getElementById("lessonTitle").textContent=l.title;document.getElementById("lessonBody").innerHTML=l.body;document.getElementById("lessonPanel").hidden=false;document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth"});}
+function closeLesson(){document.getElementById("lessonPanel").hidden=true;}
+document.getElementById("profileForm").addEventListener("submit",e=>{
+ e.preventDefault();const name=document.getElementById("learnerName").value.trim(),level=document.getElementById("learnerLevel").value;
+ if(!name){document.getElementById("profileMessage").textContent="Entre ton nom avant d'enregistrer.";return;}
+ const profile={name,level};try{localStorage.setItem("princeEducationProfile",JSON.stringify(profile));document.getElementById("profileMessage").textContent=`Profil enregistré sur cet appareil : ${name}${level?" — "+level:""}.`;}catch(err){document.getElementById("profileMessage").textContent="Le navigateur ne permet pas l'enregistrement local.";}
+});
+function loadProfile(){try{const p=JSON.parse(localStorage.getItem("princeEducationProfile")||"null");if(p){document.getElementById("learnerName").value=p.name||"";document.getElementById("learnerLevel").value=p.level||"";document.getElementById("profileMessage").textContent=`Profil de cet appareil : ${p.name}${p.level?" — "+p.level:""}.`;}}catch(e){}}
+const translations={
+ fr:{slogan:"APPRENDRE • PROGRESSER • RÉUSSIR",welcome:"Bienvenue sur PRINCE ÉDUCATION !",intro:"Apprends à ton rythme, développe tes connaissances et construis ton avenir grâce à notre plateforme éducative."},
+ en:{slogan:"LEARN • PROGRESS • SUCCEED",welcome:"Welcome to PRINCE EDUCATION!",intro:"Learn at your own pace, develop your knowledge and build your future with our educational platform."},
+ ln:{slogan:"YEKOLA • KOLA • LONGA",welcome:"Boyei malamu na PRINCE ÉDUCATION !",intro:"Yekola na ndenge na yo, bakisa boyebi na yo mpe bongisa avenire na yo."}
+};
+function changeLanguage(){const t=translations[document.getElementById("language").value];document.getElementById("slogan").textContent=t.slogan;document.getElementById("welcome").textContent=t.welcome;document.getElementById("intro").textContent=t.intro;}
+renderQuestion();loadProfile();updateStats();
 </script>
 </body>
-  </html>
-  
+</html>
